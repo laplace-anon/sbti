@@ -1,0 +1,1793 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SBTI 管人痴人格测试</title>
+    <style>
+      :root {
+        --bg: #f6faf6;
+        --panel: #ffffff;
+        --text: #1e2a22;
+        --muted: #6a786f;
+        --line: #dbe8dd;
+        --soft: #edf6ef;
+        --accent: #6c8d71;
+        --accent-strong: #4d6a53;
+        --shadow: 0 16px 40px rgba(47, 73, 55, 0.08);
+        --radius: 22px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+          "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        background: radial-gradient(
+          circle at top left,
+          #f8fff8 0,
+          #f6faf6 36%,
+          #f2f7f3 100%
+        );
+        color: var(--text);
+        min-height: 100vh;
+      }
+
+      .shell {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 24px 16px 56px;
+      }
+
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+      }
+
+      .hero {
+        padding: 28px;
+        margin-top: 20px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        right: -60px;
+        top: -60px;
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        background: linear-gradient(
+          180deg,
+          rgba(127, 165, 134, 0.18),
+          rgba(127, 165, 134, 0.02)
+        );
+        pointer-events: none;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        color: var(--accent-strong);
+        border: 1px solid var(--line);
+        background: var(--soft);
+        border-radius: 999px;
+        padding: 8px 12px;
+        margin-bottom: 16px;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      .hero h1 {
+        font-size: clamp(28px, 5vw, 52px);
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+        max-width: 680px;
+      }
+      .hero .sub {
+        margin-top: 14px;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.75;
+        max-width: 720px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.3fr 0.9fr;
+        gap: 18px;
+        align-items: stretch;
+        margin-top: 24px;
+      }
+
+      .mini-panel {
+        padding: 18px;
+        border-radius: 18px;
+        border: 1px solid var(--line);
+        background: linear-gradient(180deg, #fbfefb, #f3f8f4);
+      }
+
+      .mini-panel h3 {
+        font-size: 15px;
+        margin-bottom: 10px;
+      }
+
+      .mini-panel ul {
+        margin: 0;
+        padding-left: 18px;
+        color: var(--muted);
+        line-height: 1.8;
+        font-size: 14px;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 22px;
+      }
+      .hero-minimal {
+        min-height: 48vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 42px 20px;
+      }
+      .hero-minimal::after {
+        display: none;
+      }
+      .hero-minimal h1 {
+        max-width: none;
+        margin: 0;
+      }
+      .hero-actions-single {
+        justify-content: center;
+        margin-top: 28px;
+      }
+
+      button {
+        border: 0;
+        cursor: pointer;
+        transition:
+          transform 0.16s ease,
+          box-shadow 0.16s ease,
+          opacity 0.16s ease;
+        font: inherit;
+      }
+
+      button:hover {
+        transform: translateY(-1px);
+      }
+      button:disabled {
+        cursor: not-allowed;
+        opacity: 0.55;
+        transform: none;
+      }
+
+      .btn-primary {
+        background: var(--accent-strong);
+        color: #fff;
+        padding: 14px 20px;
+        border-radius: 14px;
+        box-shadow: 0 12px 30px rgba(77, 106, 83, 0.18);
+        font-weight: 700;
+      }
+
+      .btn-secondary {
+        background: #fff;
+        color: var(--accent-strong);
+        padding: 14px 20px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        font-weight: 700;
+      }
+
+      .screen {
+        display: none;
+      }
+      .screen.active {
+        display: block;
+      }
+
+      .test-wrap,
+      .result-wrap {
+        margin-top: 22px;
+        padding: 22px;
+      }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 18px;
+        flex-wrap: wrap;
+      }
+
+      .progress {
+        flex: 1;
+        min-width: 240px;
+        height: 10px;
+        background: #edf3ee;
+        border-radius: 999px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .progress > span {
+        display: block;
+        width: 0;
+        height: 100%;
+        background: linear-gradient(90deg, #97b59c, #5b7a62);
+        border-radius: inherit;
+        transition: width 0.22s ease;
+      }
+
+      .progress-text {
+        color: var(--muted);
+        font-size: 13px;
+        white-space: nowrap;
+      }
+
+      .question-list {
+        display: grid;
+        gap: 16px;
+      }
+
+      .question {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 18px;
+        background: linear-gradient(180deg, #ffffff, #fbfdfb);
+      }
+
+      .question-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 10px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border-radius: 999px;
+        padding: 6px 10px;
+        background: var(--soft);
+        border: 1px solid var(--line);
+      }
+
+      .question-title {
+        font-size: 16px;
+        line-height: 1.7;
+        white-space: pre-wrap;
+      }
+
+      .options {
+        display: grid;
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .option {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 14px 14px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: #fff;
+        transition:
+          border-color 0.16s ease,
+          background 0.16s ease,
+          transform 0.16s ease;
+      }
+
+      .option:hover {
+        border-color: #bcd0c1;
+        background: #f8fcf9;
+      }
+
+      .option input {
+        margin-top: 3px;
+        accent-color: var(--accent-strong);
+        transform: scale(1.1);
+        flex-shrink: 0;
+      }
+
+      .option-code {
+        font-weight: 800;
+        color: var(--accent-strong);
+        min-width: 22px;
+      }
+
+      .actions-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 18px;
+        padding-top: 6px;
+      }
+
+      .hint {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+      .result-hero {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 18px;
+        align-items: stretch;
+      }
+
+      .type-box,
+      .score-box,
+      .dim-box,
+      .top3-box,
+      .about-box {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 18px;
+        background: linear-gradient(180deg, #ffffff, #fbfdfb);
+      }
+
+      .type-kicker {
+        font-size: 12px;
+        color: var(--accent-strong);
+        margin-bottom: 8px;
+        letter-spacing: 0.05em;
+      }
+
+      .type-name {
+        font-size: clamp(30px, 5vw, 48px);
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+      }
+
+      .type-subname {
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      .match {
+        margin-top: 18px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border-radius: 999px;
+        padding: 10px 14px;
+        background: var(--soft);
+        border: 1px solid var(--line);
+        color: var(--accent-strong);
+        font-weight: 700;
+      }
+
+      .type-desc {
+        margin-top: 18px;
+        line-height: 1.85;
+        font-size: 15px;
+        color: #304034;
+      }
+
+      .score-box h3,
+      .dim-box h3,
+      .top3-box h3,
+      .about-box h3 {
+        font-size: 16px;
+        margin-bottom: 12px;
+      }
+
+      .score-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .score-item {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 12px;
+        background: #fff;
+      }
+
+      .score-item .k {
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+
+      .score-item .v {
+        font-size: 20px;
+        font-weight: 800;
+        color: var(--accent-strong);
+      }
+
+      .dim-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .dim-pill {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 12px;
+        background: #fff;
+      }
+
+      .dim-pill .label {
+        color: var(--muted);
+        font-size: 12px;
+        margin-bottom: 6px;
+      }
+
+      .dim-pill .value {
+        font-size: 20px;
+        font-weight: 800;
+        color: var(--accent-strong);
+      }
+
+      .top3-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .top3-item {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 12px;
+        background: #fff;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .top3-item strong {
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .top3-item span {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .top3-score {
+        color: var(--accent-strong);
+        font-weight: 800;
+        white-space: nowrap;
+      }
+
+      .about-box p {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.8;
+      }
+
+      .footer-note {
+        margin-top: 16px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.7;
+      }
+
+      .result-layout {
+        display: grid;
+        gap: 18px;
+      }
+      .result-top {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 18px;
+        align-items: stretch;
+      }
+      .poster-box,
+      .type-box,
+      .analysis-box,
+      .dim-box,
+      .note-box {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 18px;
+        background: linear-gradient(180deg, #ffffff, #fbfdfb);
+      }
+      .poster-box {
+        display: grid;
+        grid-template-rows: 1fr auto;
+        min-height: 280px;
+        overflow: hidden;
+        position: relative;
+        background:
+          radial-gradient(
+            circle at top right,
+            rgba(127, 165, 134, 0.16),
+            rgba(127, 165, 134, 0) 40%
+          ),
+          linear-gradient(180deg, #ffffff, #f7fbf8);
+      }
+      .poster-box::after {
+        content: "";
+        position: absolute;
+        right: -46px;
+        bottom: -46px;
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        background: linear-gradient(
+          180deg,
+          rgba(127, 165, 134, 0.12),
+          rgba(127, 165, 134, 0.01)
+        );
+        pointer-events: none;
+      }
+      .poster-image {
+        width: 100%;
+        min-height: 220px;
+        max-height: 460px;
+        object-fit: contain;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.75);
+        position: relative;
+        z-index: 1;
+      }
+      .poster-box.no-image .poster-image {
+        display: none;
+      }
+      .poster-caption {
+        margin-top: 14px;
+        color: var(--muted);
+        font-size: 24px;
+        line-height: 1.8;
+        position: relative;
+        z-index: 1;
+      }
+      .type-kicker {
+        font-size: 12px;
+        color: var(--accent-strong);
+        margin-bottom: 8px;
+        letter-spacing: 0.06em;
+      }
+      .type-name {
+        font-size: clamp(30px, 5vw, 48px);
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+      }
+      .type-subname {
+        margin-top: 10px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.8;
+      }
+      .match {
+        margin-top: 18px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border-radius: 999px;
+        padding: 10px 14px;
+        background: var(--soft);
+        border: 1px solid var(--line);
+        color: var(--accent-strong);
+        font-weight: 700;
+        font-size: 14px;
+        line-height: 1.4;
+      }
+      .analysis-box h3,
+      .dim-box h3,
+      .note-box h3 {
+        font-size: 16px;
+        margin-bottom: 12px;
+      }
+      .result-actions {
+        margin-top: 22px;
+        display: flex;
+        justify-content: flex-end;
+      }
+      .analysis-box p {
+        margin: 0;
+        color: #304034;
+        font-size: 15px;
+        line-height: 1.9;
+        white-space: pre-wrap;
+      }
+      .dim-list {
+        display: grid;
+        gap: 12px;
+      }
+      .dim-item {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 14px;
+        background: #fff;
+      }
+      .dim-item-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10px;
+        margin-bottom: 8px;
+        flex-wrap: wrap;
+      }
+      .dim-item-name {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--text);
+      }
+      .dim-item-score {
+        color: var(--accent-strong);
+        font-weight: 800;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .dim-item p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.8;
+      }
+      .note-box p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.8;
+      }
+
+      .author-box {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: linear-gradient(180deg, #ffffff, #fbfdfb);
+        overflow: hidden;
+      }
+      .author-box summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 18px;
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .author-box summary::-webkit-details-marker {
+        display: none;
+      }
+      .author-box summary::after {
+        content: "展开";
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--accent-strong);
+        border: 1px solid var(--line);
+        background: var(--soft);
+        padding: 6px 10px;
+        border-radius: 999px;
+        flex-shrink: 0;
+      }
+      .author-box[open] summary::after {
+        content: "收起";
+      }
+      .author-content {
+        border-top: 1px solid var(--line);
+        padding: 0 18px 18px;
+      }
+      .author-content p {
+        margin: 14px 0 0;
+        color: #304034;
+        font-size: 14px;
+        line-height: 1.9;
+      }
+
+      .result-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 22px;
+      }
+      @media (max-width: 860px) {
+        .result-top {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 860px) {
+        .hero-grid,
+        .result-hero {
+          grid-template-columns: 1fr;
+        }
+        .dim-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 600px) {
+        .shell {
+          padding: 14px 12px 42px;
+        }
+        .hero,
+        .test-wrap,
+        .result-wrap {
+          padding: 16px;
+        }
+        .hero h1 {
+          font-size: 32px;
+        }
+        .question-title {
+          font-size: 15px;
+        }
+        .dim-grid,
+        .score-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <section id="intro" class="screen active">
+        <div class="hero card hero-minimal">
+          <h1>SBTI来了。但是管人痴版</h1>
+          <div class="hero-actions hero-actions-single">
+            <button id="startBtn" class="btn-primary">开始测试</button>
+          </div>
+          <div style="padding-top: 2rem; display: flex; flex-direction: column">
+            <span>
+              原版 SBTI：
+              <a href="https://space.bilibili.com/417038183">B站@蛆肉儿串儿</a>
+            </span>
+            <span> 管人痴版改编：基于原版框架二创 </span>
+          </div>
+        </div>
+      </section>
+
+      <section id="test" class="screen">
+        <div class="test-wrap card">
+          <div class="topbar">
+            <div class="progress"><span id="progressBar"></span></div>
+            <div class="progress-text" id="progressText">0 / 31</div>
+          </div>
+
+          <div id="questionList" class="question-list"></div>
+
+          <div class="actions-bottom">
+            <div class="hint" id="testHint">
+              全选完才会放行。主播还在直播呢，快点做完。
+            </div>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap">
+              <button id="backIntroBtn" class="btn-secondary">返回首页</button>
+              <button id="submitBtn" class="btn-primary" disabled>
+                提交并查看结果
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="result" class="screen">
+        <div class="result-wrap card">
+          <div class="result-layout">
+            <div class="result-top">
+              <div class="poster-box" id="posterBox">
+                <img id="posterImage" class="poster-image" alt="人格结果图" />
+                <div id="posterCaption" class="poster-caption">
+                  怎么样，被我拿捏了吧？
+                </div>
+              </div>
+
+              <div class="type-box">
+                <div class="type-kicker" id="resultModeKicker">
+                  你的管人痴类型
+                </div>
+                <div class="type-name" id="resultTypeName">DD（DD人）</div>
+                <div class="match" id="matchBadge">匹配度 92%</div>
+                <div class="type-subname" id="resultTypeSub">
+                  系统备注会显示在这里。
+                </div>
+              </div>
+            </div>
+
+            <div class="analysis-box">
+              <h3>该人格的简单解读</h3>
+              <p id="resultDesc"></p>
+            </div>
+
+            <div class="dim-box">
+              <h3>十五维度评分</h3>
+              <div id="dimList" class="dim-list"></div>
+            </div>
+
+            <div class="note-box">
+              <h3>友情提示</h3>
+              <p id="funNote">
+                本测试仅供娱乐，别拿它当入坑指南、脱坑依据、SC预算参考或退款理由。
+              </p>
+            </div>
+
+            <details class="author-box">
+              <summary>关于本测试</summary>
+              <div class="author-content">
+                <p>
+                  本测试基于B站UP主蛆肉儿串儿（UID417038183）的原版SBTI人格测试框架进行管人痴主题改编。
+                </p>
+                <p>
+                  所有人格描述均为娱乐目的，采用了V圈常见梗和夸张手法。如有冒犯，纯属故意——但也请别太当真。
+                </p>
+                <p>
+                  无论你是DD还是单推，是富哥还是白嫖，追V最重要的是开心。祝你在V圈玩得愉快。
+                </p>
+              </div>
+            </details>
+          </div>
+
+          <div class="result-actions">
+            <div style="display: flex; gap: 12px; flex-wrap: wrap">
+              <button id="restartBtn" class="btn-secondary">重新测试</button>
+              <button id="toTopBtn" class="btn-primary">回到首页</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const dimensionMeta = {
+        O1: { name: "O1 推し忠诚度", model: "推し模型" },
+        O2: { name: "O2 推し认知", model: "推し模型" },
+        O3: { name: "O3 推し驱力", model: "推し模型" },
+        C1: { name: "C1 内容消费方式", model: "消费模型" },
+        C2: { name: "C2 经济投入度", model: "消费模型" },
+        C3: { name: "C3 时间沉浸度", model: "消费模型" },
+        A1: { name: "A1 圈子世界观", model: "态度模型" },
+        A2: { name: "A2 饭圈规则观", model: "态度模型" },
+        A3: { name: "A3 意义感", model: "态度模型" },
+        Ac1: { name: "Ac1 产出驱力", model: "行动模型" },
+        Ac2: { name: "Ac2 安利倾向", model: "行动模型" },
+        Ac3: { name: "Ac3 护卫本能", model: "行动模型" },
+        So1: { name: "So1 同好社交", model: "社交模型" },
+        So2: { name: "So2 虚实边界", model: "社交模型" },
+        So3: { name: "So3 弹幕表达", model: "社交模型" },
+      };
+      const questions = [
+        {
+          id: "q1",
+          dim: "O1",
+          text: "你推的V突然和另一个V联动了，你的第一反应？",
+          options: [
+            { label: "太好了！又多了一个可以关注的V", value: 1 },
+            { label: "看看联动效果再说", value: 2 },
+            { label: "有点酸，我推怎么能和别人玩", value: 3 },
+          ],
+        },
+        {
+          id: "q2",
+          dim: "O1",
+          text: "你同时关注了多少个V？",
+          options: [
+            { label: "关注列表三位数起步，我全都要", value: 1 },
+            { label: "有几个常看的，偶尔也刷刷别的", value: 2 },
+            { label: "只有一个，其他的不配", value: 3 },
+          ],
+        },
+        {
+          id: "q3",
+          dim: "O2",
+          text: "朋友说你追V有点上头了，你怎么看？",
+          options: [
+            { label: "上头？我这叫热爱！别人不懂", value: 1 },
+            { label: "可能是有一点吧...", value: 2 },
+            { label: "我知道自己在干什么，追V就是图个开心", value: 3 },
+          ],
+        },
+        {
+          id: "q4",
+          dim: "O2",
+          text: "深夜你在看V的直播回放，突然意识到已经凌晨三点了。你的反应是？",
+          options: [
+            { label: "三点怎么了？这场杂谈回太好看了再看一会", value: 1 },
+            { label: "啊，确实该睡了...再看五分钟", value: 2 },
+            { label: "关掉，明天还要上课/上班", value: 3 },
+          ],
+        },
+        {
+          id: "q5",
+          dim: "O3",
+          text: "你追V最核心的原因是？",
+          options: [
+            { label: "就是好玩好看，纯图一乐", value: 1 },
+            { label: "内容确实有趣，人设也不错", value: 2 },
+            { label: "她是我的精神支柱/白月光/活下去的理由之一", value: 3 },
+          ],
+        },
+        {
+          id: "q6",
+          dim: "O3",
+          text: "如果你推的V宣布转型做完全不同的内容（比如从唱歌转到ASMR），你会？",
+          options: [
+            { label: "那我就去看别的V了，本来就是看内容的", value: 1 },
+            { label: "先观望一下再决定", value: 2 },
+            { label: "我追的是她这个人，做什么内容无所谓", value: 3 },
+          ],
+        },
+        {
+          id: "q7",
+          dim: "C1",
+          text: "你推开播了，但你正在上班/上课，你会？",
+          options: [
+            { label: "等下班看切片就行了", value: 1 },
+            { label: "偷偷挂着听声音", value: 2 },
+            { label: "请假/翘课！直播不能错过一秒", value: 3 },
+          ],
+        },
+        {
+          id: "q8",
+          dim: "C1",
+          text: "一个你没看过的V，你通常通过什么方式了解她？",
+          options: [
+            { label: "看切片/精华集锦", value: 1 },
+            { label: "随机点进一场直播看看", value: 2 },
+            { label: "从出道直播开始补档，一场不落", value: 3 },
+          ],
+        },
+        {
+          id: "q9",
+          dim: "C2",
+          text: "你推生日/周年庆，你打算？",
+          options: [
+            { label: "弹幕刷个生日快乐就行了", value: 1 },
+            { label: "打个SC表示一下", value: 2 },
+            { label: "上舰 + SC庆祝 + 周边全套拉满", value: 3 },
+          ],
+        },
+        {
+          id: "q10",
+          dim: "C2",
+          text: "你的月V圈消费大概是？",
+          options: [
+            { label: "0元，看免费直播不花钱", value: 1 },
+            { label: "偶尔打打SC或买点小周边", value: 2 },
+            { label: "不算了，算了会哭", value: 3 },
+          ],
+        },
+        {
+          id: "q11",
+          dim: "C3",
+          text: "你每天花在V圈相关内容上的时间大概是？",
+          options: [
+            { label: "偶尔刷到就看看，半小时以内", value: 1 },
+            { label: "每天固定会看一两个小时", value: 2 },
+            { label: "醒着的时间基本都在看", value: 3 },
+          ],
+        },
+        {
+          id: "q12",
+          dim: "C3",
+          text: "你推今天没有开播，你会？",
+          options: [
+            { label: "那就干点别的", value: 1 },
+            { label: "去看看切片或者翻翻她的动态", value: 2 },
+            { label: "反复刷新直播间、动态、微博，焦虑等待下一场", value: 3 },
+          ],
+        },
+        {
+          id: "q13",
+          dim: "A1",
+          text: "你推的V突然炎上了（比如被扒出争议行为），你的第一反应？",
+          options: [
+            { label: "先吃瓜看看各方说法再判断", value: 1 },
+            { label: "有点慌，但先冷静看看事态发展", value: 2 },
+            { label: "一定是有人在搞她！我推不可能做这种事", value: 3 },
+          ],
+        },
+        {
+          id: "q14",
+          dim: "A1",
+          text: "你觉得V圈的运营/企业会真心为V着想吗？",
+          options: [
+            { label: "资本的嘴骗人的鬼，都是生意", value: 1 },
+            { label: "有好有坏吧", value: 2 },
+            { label: "大部分还是用心在做的", value: 3 },
+          ],
+        },
+        {
+          id: "q15",
+          dim: "A2",
+          text: "在直播间里，有人发了不合适的弹幕（比如提到其他V的敏感话题），你的反应？",
+          options: [
+            { label: "管那么多干嘛，自由发言", value: 1 },
+            { label: "有点不舒服但不会说什么", value: 2 },
+            { label: "直接举报，这是基本礼仪", value: 3 },
+          ],
+        },
+        {
+          id: "q16",
+          dim: "A2",
+          text: '"不要在A的直播间提B"这种规则你怎么看？',
+          options: [
+            { label: "太教条了，又不是什么大事", value: 1 },
+            { label: "能理解，但偶尔忘了也正常", value: 2 },
+            { label: "必须遵守，这是对主播最基本的尊重", value: 3 },
+          ],
+        },
+        {
+          id: "q17",
+          dim: "A3",
+          text: "VTuber对你来说意味着什么？",
+          options: [
+            { label: "就是个消遣，和刷短视频差不多", value: 1 },
+            { label: "是我生活的调剂品", value: 2 },
+            { label: "是我活下去的理由之一", value: 3 },
+          ],
+        },
+        {
+          id: "q18",
+          dim: "A3",
+          text: "如果明天所有VTuber都消失了，你会？",
+          options: [
+            { label: "那就去找别的乐子", value: 1 },
+            { label: "会难过一阵子但最终会恢复", value: 2 },
+            { label: "我的世界塌了", value: 3 },
+          ],
+        },
+        {
+          id: "q19",
+          dim: "Ac1",
+          text: "你有没有为你推做过内容？（切片/烤肉/同人/表情包/安利文等）",
+          options: [
+            { label: "没有，我只是个观众", value: 1 },
+            { label: "偶尔转发或做点简单的", value: 2 },
+            { label: "我就是传说中的切片man/烤肉man/画师", value: 3 },
+          ],
+        },
+        {
+          id: "q20",
+          dim: "Ac1",
+          text: "看到一段超级精彩的直播片段，你会？",
+          options: [
+            { label: "哈哈笑完就完了", value: 1 },
+            { label: "转发到群里让大家看看", value: 2 },
+            { label: "立刻录屏/做切片/写长评安利出去", value: 3 },
+          ],
+        },
+        {
+          id: "q21",
+          dim: "Ac2",
+          text: "你的现实朋友知道你看VTuber吗？",
+          options: [
+            { label: "不知道，我也不打算让他们知道", value: 1 },
+            { label: "几个比较熟的知道", value: 2 },
+            { label: "全知道，我天天安利", value: 3 },
+          ],
+        },
+        {
+          id: "q22",
+          dim: "Ac2",
+          text: "遇到不了解VTuber的人，你通常会？",
+          options: [
+            { label: "避开话题，说了他们也不懂", value: 1 },
+            { label: "如果对方感兴趣就简单介绍一下", value: 2 },
+            { label: "开始长达30分钟的VTuber入坑指南", value: 3 },
+          ],
+        },
+        {
+          id: "q23",
+          dim: "Ac3",
+          text: "有人在网上黑你推，你的反应是？",
+          options: [
+            { label: "懒得理，黑子不值得浪费时间", value: 1 },
+            { label: "看到了会不爽但一般不回", value: 2 },
+            { label: "直接开怼/举报/写长文反驳", value: 3 },
+          ],
+        },
+        {
+          id: "q24",
+          dim: "Ac3",
+          text: "你推出了争议性言论，粉丝群吵翻了，你会？",
+          options: [
+            { label: "跟着反串带乱节奏，火上浇油", value: 1 },
+            { label: "看看情况，理性讨论", value: 2 },
+            { label: "冲在第一线护卫我推", value: 3 },
+          ],
+        },
+        {
+          id: "q25",
+          dim: "So1",
+          text: "你加了多少个V圈相关的群/社区？",
+          options: [
+            { label: "没加，我一个人看就好", value: 1 },
+            { label: "有一两个群偶尔聊聊", value: 2 },
+            { label: "粉丝群、切片群、二创群、超话、各种小团体全都有", value: 3 },
+          ],
+        },
+        {
+          id: "q26",
+          dim: "So1",
+          text: "V圈线下活动（BW、漫展等），你的态度是？",
+          options: [
+            { label: "不去，线下看纸片人是否太幽默了", value: 1 },
+            { label: "如果方便的话可以去看看", value: 2 },
+            { label: "必须到场！线下才是真实", value: 3 },
+          ],
+        },
+        {
+          id: "q27",
+          dim: "So2",
+          text: "你的现实生活和V圈生活分得开吗？",
+          options: [
+            { label: "已经融为一体了，手机壁纸社交头像都是我推", value: 1 },
+            { label: "偶尔会串，但基本分得开", value: 2 },
+            { label: "完全分开，现实中没人知道我看V", value: 3 },
+          ],
+        },
+        {
+          id: "q28",
+          dim: "So2",
+          text: "你会把V圈的身份（B站ID/粉丝身份）带到现实中吗？",
+          options: [
+            { label: "我的社交账号头像签名全是我推", value: 1 },
+            { label: "偶尔在合适的场合提一嘴", value: 2 },
+            { label: "绝对不会", value: 3 },
+          ],
+        },
+        {
+          id: "q29",
+          dim: "So3",
+          text: "在直播间里，你的弹幕风格是？",
+          options: [
+            { label: "从不发弹幕，安静看直播", value: 1 },
+            { label: "偶尔发几条，配合气氛", value: 2 },
+            { label: "疯狂刷屏，不让我说话不如杀了我", value: 3 },
+          ],
+        },
+        {
+          id: "q30",
+          dim: "So3",
+          text: "你推发了一条动态/视频，你会？",
+          options: [
+            { label: "看了就看了", value: 1 },
+            { label: "点个赞，看情况投个币", value: 2 },
+            { label: "点赞+评论+转发一键三连", value: 3 },
+          ],
+        },
+      ];
+      const specialQuestions = [
+        {
+          id: "yandere_gate_q1",
+          special: true,
+          kind: "yandere_gate",
+          text: "你对同担（推同一个V的其他粉丝）的态度是？",
+          options: [
+            { label: "大家都是粉丝嘛，一起玩", value: 1 },
+            { label: "无所谓，各追各的", value: 2 },
+            { label: "同担拒否！推只属于我", value: 3 },
+            { label: "看情况吧", value: 4 },
+          ],
+        },
+        {
+          id: "yandere_gate_q2",
+          special: true,
+          kind: "yandere_trigger",
+          text: "你对同担的具体想法是？",
+          options: [
+            { label: "虽然不太舒服但能忍，毕竟大家都喜欢她", value: 1 },
+            { label: "如果我不能独占她的注意力，那其他人也别想", value: 2 },
+          ],
+        },
+      ];
+
+      const TYPE_LIBRARY = {
+        DD: {
+          code: "DD",
+          cn: "DD人",
+          intro: "我全都要！",
+          desc: "恭喜你！你就是V圈最博爱的生物——DD人。你的关注列表比超市货架还琳琅满目。DD人对“忠诚”这个词的理解十分独特——他们把忠诚理解为“对每一个V都忠诚五分钟”。你追A的时候觉得A是世界之光，切到B的直播间立刻觉得B才是命定之人，等C开播了你又觉得前两个都是将就。你的心就像一个360度无死角雷达，每一个新V都能在你心里占据精准的位置——然后被下一个新V精准覆盖。你不是花心，你只是爱得太广泛了。但说真的，能把这么多V的直播时间都记住，你的日程管理能力可能比CEO还强。",
+        },
+        GACHI: {
+          code: "GACHI",
+          cn: "单推人",
+          intro: "此生唯推一人",
+          desc: "你是V圈最纯粹的存在——单推人。你的世界里只有一个V，就像地球只有一个太阳。其他V？那是背景辐射。你对自家推了如指掌，从出道日到最爱吃的零食到某年某月某日某场直播23分47秒说的那句话，全都烂熟于心。如果把你对推的了解写成论文，足够拿三个博士学位。你的手机壁纸是她，闹钟铃声是她的歌，做梦都在看她的直播。你不是粉丝，你是信徒。推就是你的神，直播间就是你的教堂，SC就是你的什一税。在DD遍地的V圈里，你是最后一块没被风化的纯金。",
+        },
+        "ATM-er": {
+          code: "ATM-er",
+          cn: "送钱者",
+          intro: "没我养着主播，主播吃什么啊？",
+          desc: "恭喜你测出了V圈最珍贵的人格——ATM-er。你打SC的手速比你发弹幕还快。主播说了一句“今天好累”——SC！主播打了个喷嚏——SC！主播沉默了三秒——SC！你的银行余额从五位数变四位数再变三位数，心里没有一丝波澜，因为你知道：钱是身外之物，但主播念我ID时的那一秒，是无价之宝。你不是在花钱，你是在投资——投资一段你永远无法兑现的、单向的、薛定谔的亲密关系。但你甘之如饴。因为在那个直播间里，你的名字亮起来的那一刻，全世界都是你的。",
+        },
+        CLIP: {
+          code: "CLIP",
+          cn: "切片粉",
+          intro: "我无法忍受信息密度如此之低的直播",
+          desc: "直播是什么？5小时的直播里有效内容可能就30分钟，剩下的时间主播不是在看无聊视频就是在看弹幕就是在“嗯...那个...”。你的大脑经过高度进化，已无法容忍这种低效的信息传输方式。你只看精华，只看高光，只看被切片man精心剪辑过的完美瞬间。你对V的了解全部来自三分钟以内的视频。有人说你不是真粉丝？你反驳道：我看过她所有的切片！是的——所有的切片，但没有一场完整直播。不过说真的，在这个信息爆炸的时代，你才是效率之王。把别人5小时才能获取的快乐，压缩到三分钟内完成，这不是懒，这是智慧。",
+        },
+        COOK: {
+          code: "COOK",
+          cn: "烤肉man",
+          intro: "我不生产内容，我是内容的搬运工",
+          desc: "你是V圈生态链中最关键也最惨的一环。没有你，日V圈和国V圈之间就是一条不可逾越的鸿沟。你花三小时听一段日语直播，再花八小时给它加上字幕，最后得到的回报是什么？三个一键三连和一条“时间轴有一秒偏移”的评论。你的日语水平在翻译过程中不断提升，发际线在翻译过程中不断后退。你是文化交流的桥梁，是语言障碍的粉碎机，是用爱发电的永动机。可惜永动机不存在，你迟早会累。但在那之前，整个V圈都欠你一句：谢谢你，烤肉man。",
+        },
+        DIG: {
+          code: "DIG",
+          cn: "挖掘机",
+          intro: "她的原神ID我都倒背如流了",
+          desc: "你的信息搜索能力让FBI都要汗颜。别人看V看的是皮套，你看V看的是皮套后面那张脸。中之人的前世账号、现实照片、学校经历、社交关系，在你的挖掘下无所遁形。你的浏览器收藏夹里全是各种社交媒体的存档页面，你的技能树点满了“社会工程学”和“情报分析”。你总说“我只是好奇而已”，但你的好奇心已经强大到让任何V的“虚拟”二字变成笑话。你是V圈的CIA，是中之人的噩梦。但有时候，知道得太多也是一种诅咒——因为你再也无法用纯粹的眼光去看一个V了。",
+        },
+        SIMP: {
+          code: "SIMP",
+          cn: "舔狗",
+          intro: "宝宝你是对的，别听他们乱说",
+          desc: "你推说太阳是方的，你会写一篇三千字论文证明太阳确实是方的。你推放了个屁，你会在弹幕里刷“好香”。你推犯了错，你会说“她只是太累了/太善良了/被别人带坏了”。你的膝盖已经跪出了茧子，你的舌头已经舔出了六块腹肌。但你觉得这一切都值得，因为有一次主播在读弹幕时可能看到了你的ID——虽然她没念出来，但你坚信她在心里默念了。在这个人人都标榜理性的时代，你用最笨拙最真诚也最卑微的方式，诠释了什么叫无条件的爱。",
+        },
+        ANTI: {
+          code: "ANTI",
+          cn: "黑粉",
+          intro: "我不是黑，我只是爱得太深了",
+          desc: "你对一个V的了解程度比她的粉丝还深。你知道她每一个黑历史，每一次翻车，每一个争议。收藏夹里存满她的黑料截图，硬盘里有她每一次口嗨的录屏。你说你讨厌她，但你比任何人都准时蹲她直播；你说你看不起她，但她每条动态你都第一时间看到。心理学上有个概念叫“爱恨交织”——你把这四个字演绎到极致。你不是黑粉，你是爱得太深然后走偏了的单推人。某种意义上，你才是最纯粹的粉丝——因为只有真正在乎的人，才会花这么多时间去恨。",
+        },
+        FREE: {
+          code: "FREE",
+          cn: "白嫖者",
+          intro: "直播不是免费就能看的吗？",
+          desc: "你是V圈经济生态中最稳定的变量——因为你的贡献永远是零。你看了三年直播，投入资金精确到分就是0.00元。你甚至没有开通过哔站大会员。上舰？SC？周边？你听到这些词就像听到外星语言。“免费的才是最好的”是你的人生信条。你每次看到有人打了两千块SC，内心活动是：这钱给我多好。你不是穷，你只是有一种与生俱来的、对“花钱看别人直播”这件事的深刻哲学质疑。但说真的，V圈的免费内容确实够看了。你才是真正的理性消费者。",
+        },
+        VOID: {
+          code: "VOID",
+          cn: "入脑者",
+          intro: "脑子里已经放不下别的了",
+          desc: "恭喜你，你的大脑已被你推完全占据。工作时想着她，吃饭时想着她，走路时想着她，睡觉时梦到她。你的大脑皮层已被重新编程，所有神经突触都指向同一个方向——你推的直播间。你甚至开始用你推的口癖说话，模仿她的表情，听到和她名字相似的词就条件反射竖起耳朵。医学上对此的诊断：无药可救。但你觉得这是一种幸福的病，且你拒绝治疗。在别人眼里你已经入脑了，但在你看来，这才是生命该有的状态——被一个美好的存在充满。",
+        },
+        CP: {
+          code: "CP",
+          cn: "CP厨",
+          intro: "她们一定是真的",
+          desc: "在你的世界里，任何两个V只要同框超过三秒，就已经在你脑内举办了婚礼。她们对视了一眼？锁了。她们连麦了？石锤。她们互关了？你已开始写婚后日常的同人文。你的创作力惊人，两个V可能只是在联动里打了个招呼，你就能写出十万字的甜蜜恋爱长篇。你是CP的创造者，是糖的生产者，也是玻璃心的制造者——因为当你磕的CP和别人磕的冲突时，V圈最残酷的战争就会爆发。不过说真的，你给这个世界创造了很多美好的幻想，即使那些幻想只存在于你的脑内。",
+        },
+        DISS: {
+          code: "DISS",
+          cn: "辱追",
+          intro: "你唱的是个勾八🤮",
+          desc: "你对你推的爱，表达方式和别人不太一样。别人说“好棒好厉害”，你说“就这？”别人刷“爱了爱了”，你刷“下播吧求你了”。你在弹幕里存在感极强，因为你总是那个发出不和谐声音的人。但所有老粉都知道，你骂得最狠的时候就是爱得最深的时候。你准时蹲每一场直播，准时发出第一条嫌弃弹幕，准时在直播结束后写一篇“建设性批评”。你推如果真不播了，你比谁都难过——但你会把这份难过包装成一句“终于清净了”。辱追的本质是傲娇。你不是不爱，你只是不会说爱。",
+        },
+        GRAD: {
+          code: "GRAD",
+          cn: "已毕业",
+          intro: "我已经不看v了（打开B站）",
+          desc: "你已经毕业了。你告诉自己，也告诉所有人。可是为什么你的B站推荐页还全是V的切片？为什么偶尔还会点进去看两眼？为什么看到曾经推过的V的新消息时心里还会动一下？因为你只是在嘴上毕业了。你的算法没有毕业，肌肉记忆没有毕业，收藏夹最深处那个直播回放没有毕业。毕业不是不爱了，只是学会了把爱藏起来。每个毕业生心里都住着一个永远在播的直播间，只是他再也不愿意点进去了——不是不想，是怕自己再也出不来。",
+        },
+        DATA: {
+          code: "DATA",
+          cn: "事业民",
+          intro: "她上个月营收环比下降29.92%",
+          desc: "你看V不是看V，是看K线图。别人看直播看内容，你看同接人数、弹幕密度、SC流水、舰长续费率和粉丝增长曲线。你的手机里装着至少三个数据分析工具，Excel表格记录着你推每场直播的详细数据。你能精确地告诉别人，你推在周三晚八点到十点的直播平均同接是多少，和上月相比涨了还是跌了。你不是粉丝，你是分析师。你推是你的研究对象，V圈是你的证券市场，数据是你唯一信仰的神。在别人看来你有点冷血，但你知道：只有数据不会骗人。",
+        },
+        AMWAY: {
+          code: "AMWAY",
+          cn: "安利人",
+          intro: "关注塔菲谢谢喵",
+          desc: "你是V圈的传教士，是VTuber的民间推广大使，是朋友圈所有人的噩梦。你的日常对话有80%概率会拐到“关注XX谢谢喵”你会在所有不相关的场合提到你推：同事聊天气——“我推昨天也说今天很热！”朋友聊美食——“我推最喜欢吃的就是这个！”家人聊人生——“我推说过，人生最重要的是开心！”你坚信全世界都应该认识你推。你不是在安利，你是在普度众生。虽然被安利的人中有99%会对你敬而远之。",
+        },
+        CHAT: {
+          code: "CHAT",
+          cn: "弹幕人",
+          intro: "你不让我抠弹幕不如杀了我",
+          desc: "对你来说，直播的本质不是“看”，而是“聊”。你打开直播间第一件事不是看画面，是打开弹幕窗口。你的弹幕发送频率可达每分钟60条以上，内容从“草”到“好家伙”到“我超”一应俱全。你是直播间气氛的制造者，是弹幕浪潮的推动者。没有你，直播间就像一片死海。你甚至觉得直播内容本身不重要，重要的是弹幕里那群志同道合的沙雕网友。某种程度上，你追的不是V，你追的是和一群人一起看V时的那种归属感。",
+        },
+        GHOST: {
+          code: "GHOST",
+          cn: "黑听民",
+          intro: "👁️👁️",
+          desc: "你在直播间的存在，就像薛定谔的猫——在主播看弹幕之前，你既在又不在。你从不发弹幕，从不打SC，从不上舰，从不在评论区留言。你就这么静静地看着，像一个来自平行宇宙的观察者。你推可能永远不知道你的存在，但你知道她的一切。你是最安静的粉丝，也是最忠实的粉丝——因为你从第一天就在，从未离开，只是从来没出过声。你的爱是无声的，存在是透明的，在线时长是恐怖的。在这个人人都在争夺注意力的时代，你选择了最沉默也最深情的方式去爱。",
+        },
+        RICH: {
+          code: "RICH",
+          cn: "富哥",
+          intro: "上舰只是基本礼仪",
+          desc: "你不是在看直播，你是在投资。在你的世界观里，上舰只是基本礼仪，SC是日常问候，提督是入门配置，总督才算正式打招呼。你打SC不看金额看心情，买周边不看价格看手速。你的存在让整个直播间的经济重心发生偏移——有你在的场次，主播收益图直接从折线图变成火箭发射轨迹。别人叫你“大哥”，你微微一笑：这只是基本操作。你可能是真的有钱，也可能是信用卡在燃烧，但无论如何，在那一刻，你就是直播间里最耀眼的存在。所有弹幕都在念你的名字。",
+        },
+        JI: {
+          code: "JI",
+          cn: "吃鸡民",
+          intro: "等我把同担熬死，我就能跟主播结婚了",
+          desc: "你追V的方式和大逃杀没有本质区别。同一个V的几万粉丝就是你的对手，你的目标是活到最后。你比任何人都有耐心、有毅力、不怕无聊。你蹲早上六点的突击，蹲凌晨三点的杂谈，蹲所有别人蹲不了的时段。你坚信一个信念：只要我比其他粉丝活得更久、看得更多、坚持得更长，终有一天主播会注意到我。你不是在追星，你是在打持久战。你不是粉丝，你是最后的幸存者。当其他人都不看了、倦怠了、消失了，你还在。虽然你期盼的那一天，可能永远都不会来。",
+        },
+        VTL: {
+          code: "VTL",
+          cn: "肉体厨",
+          intro: "你家酸鸡有我们宝宝好看吗？",
+          desc: "你看V，看的不是那个2D/3D虚拟形象，是屏幕后面那个活生生的人。你对中之人的关注远超对皮套的关注——收藏了她每一张前世照片，关注了所有小号，甚至挖到了她的微博。别人聊V的人设你不感兴趣，但一聊到“她本人其实长这样”你立刻来劲。你热爱的不是虚拟角色，是声音背后的真实肉体。你是V圈最矛盾的存在——追的是虚拟主播，但追的又不是虚拟的部分。在你看来，皮套只是一层美丽的包装纸，而你，要的是包装纸里面的东西。",
+        },
+        MAID: {
+          code: "MAID",
+          cn: "妈粉",
+          intro: "宝宝十一点了早点下播休息吧",
+          desc: "你不是粉丝，你是妈。你推播到凌晨两点你心疼，吃外卖你心疼，嗓子沙了你心疼。你在弹幕里发送频率最高的内容是：“多喝水”“早点睡”“注意身体”“今天吃了吗”。你比主播亲妈都操心。你看直播不是为了娱乐，是为了确认你的宝贝今天有没有好好吃饭、有没有好好睡觉、有没有被人欺负。你的母爱泛滥到已经溢出屏幕，淹没了整个直播间。但你推可能只有你一半的年龄。在所有粉丝类型中，你是最温柔也最让人安心的存在——即使有时候这份关心来得有点多。",
+        },
+        "TWO-F": {
+          code: "TWO-F",
+          cn: "双面人",
+          intro: "宝宝，直播间里只有我是最爱你的",
+          desc: "你在A的直播间里刷“A最好了”，转头到B的直播间就说“A最近是不是有点拉了”。你是V圈的变色龙，在每个直播间都有一个不同身份。你在不同的粉丝群说着不同的话，用不同态度对待不同的V。你的演技精湛到奥斯卡都要给你颁个终身成就奖。你不是虚伪，你只是“社交适应力强”。你深谙V圈潜规则——在这里，见人说人话、见鬼说鬼话才是生存王道。每个直播间的你都是真实的你，只是你有太多个真实罢了。",
+        },
+        MINOR: {
+          code: "MINOR",
+          cn: "未成年",
+          intro: "我退款去了，舰礼记得发",
+          desc: "你是V圈最令人闻风丧胆的存在——未成年。你用父母银行卡上了总督，然后在妈妈查到账单的那一秒，启动退款程序。你的操作行云流水：上舰→领舰礼→截图发朋友圈→退款→若无其事。你是B站客服的老朋友了，他们看到你的工单号就开始叹气。你觉得自己很聪明，既享受了大哥的排面又不用花钱，却不知道你的操作已让主播收益变成薛定谔的实验——在退款完成之前，这笔钱既存在又不存在。但别担心，等你长大了回头看，这会成为你人生中最离谱的黑历史。",
+        },
+        HHHH: {
+          code: "HHHH",
+          cn: "傻福",
+          intro: "哈哈哈哈，hhhh，wwwww",
+          desc: "恭喜你！由于你的追V方式过于独特，标准管人痴人格库已全面崩溃。第一人格匹配率只有60%以下时，系统才会强制匹配这个人格——【HHHH - 傻福】。你追V的方式完全无法被归类：可能什么都看一点但什么都不深入，可能看V但完全不参与任何社区活动，也可能对这个测试每道题都选了最中间的选项。总之你是V圈的薛定谔——打开盒子之前，谁也不知道你到底是什么类型的粉丝。哈哈哈哈哈哈。笑着笑着我便哭了出来。怎么会有人的追V方式这么新奇。",
+        },
+        YANDERE: {
+          code: "YANDERE",
+          cn: "病娇粉",
+          intro: "如果我不能拥有她，谁都不可以。",
+          desc: "警告：系统检测到极端同担拒否倾向。你对你推的爱已突破正常粉丝范畴，进入一个令人略感不安的领域。你不仅热爱你推，还对所有和你推同一个V的其他粉丝怀有深深的敌意。在你看来，这个世界上只应有一个人喜欢她——那就是你。你看到别的粉丝打SC会嫉妒，看到别人被念ID会愤怒，看到别人说“我最喜欢她了”你恨不得隔着屏幕掐死对方。你的爱是排他的、独占的、燃烧一切的。你不是粉丝，你是火，而其他同担就是你想烧掉的木柴。但在这团火的最深处，藏着的不过是一颗极度害怕被替代的心。",
+        },
+      };
+      const TYPE_IMAGES = {};
+
+      const NORMAL_TYPES = [
+        { code: "DD", pattern: "LML-MMH-HLM-LHL-HLH" },
+        { code: "GACHI", pattern: "HHH-HHH-HHH-MMH-MMM" },
+        { code: "ATM-er", pattern: "MLH-HHH-HMH-LMM-MLM" },
+        { code: "CLIP", pattern: "LHL-LLM-MLL-LML-MHL" },
+        { code: "COOK", pattern: "MHM-HMH-MHM-HHM-HMM" },
+        { code: "DIG", pattern: "MLM-MLH-LLM-HLL-MLH" },
+        { code: "SIMP", pattern: "HLH-HHH-HHH-MMH-HLH" },
+        { code: "ANTI", pattern: "MLM-MLH-LLM-HMH-HLH" },
+        { code: "FREE", pattern: "MHL-MLM-MML-LLL-LHL" },
+        { code: "VOID", pattern: "HLH-HHH-MMH-MLM-MLM" },
+        { code: "CP", pattern: "LMH-MMH-HLH-HHM-HLH" },
+        { code: "DISS", pattern: "HMM-HMH-LLM-MLL-MMH" },
+        { code: "GRAD", pattern: "LHL-LLL-LML-LLL-LHL" },
+        { code: "DATA", pattern: "MHM-MLH-LMM-HML-HHM" },
+        { code: "AMWAY", pattern: "MMM-MMM-HMM-MHM-HLH" },
+        { code: "CHAT", pattern: "MMM-HMH-MMM-MMM-HLH" },
+        { code: "GHOST", pattern: "MHM-HLH-MHM-LLL-LHL" },
+        { code: "RICH", pattern: "MMH-HHH-HHH-LMM-HLM" },
+        { code: "JI", pattern: "HMH-HHH-LHH-MLH-MMM" },
+        { code: "VTL", pattern: "HMH-MMM-LLH-MLM-MLM" },
+        { code: "MAID", pattern: "HHH-HMH-HHH-MLH-MMM" },
+        { code: "TWO-F", pattern: "LLM-MMH-LLM-MMH-HLH" },
+        { code: "MINOR", pattern: "LLL-LHM-HLL-LHL-HLH" },
+      ];
+      const DIM_EXPLANATIONS = {
+        O1: {
+          L: "关注列表三位数起步，DD大旗扛到底，心里装得下一个箱子的V。",
+          M: "有个主推但也不排斥看看别的，属于可控范围内的DD。",
+          H: "一生推一人，其他V在你眼里都是背景板。",
+        },
+        O2: {
+          L: "追V上头程度已超出本人认知范围，旁人劝不动。",
+          M: "隐约知道自己有点上头，但觉得还行。",
+          H: "门儿清自己在干什么，追V就是追V，不会上升到哲学高度。",
+        },
+        O3: {
+          L: "图一乐就看看，V对你来说和刷短视频差不多。",
+          M: "有点喜欢，但还没到灵魂共鸣的程度。",
+          H: "追V已经是精神刚需，断供会出现戒断反应。",
+        },
+        C1: {
+          L: "切片战士，三分钟以上的视频都嫌长。",
+          M: "切片直播都看，随缘型消费。",
+          H: "直播原教旨主义者，错过一秒都会焦虑。",
+        },
+        C2: {
+          L: "钱包防线固若金汤，从不为V花一分钱。",
+          M: "偶尔打个SC或买点小东西，钱包还算安全。",
+          H: "月供V圈消费比房租还高，但你不后悔。",
+        },
+        C3: {
+          L: "追V是生活的调味品，偶尔撒一点。",
+          M: "每天固定追V时间，基本可控。",
+          H: "醒着的时间都在V圈里泡着，已分不清现实和直播间。",
+        },
+        A1: {
+          L: "看V圈自带阴谋论滤镜，觉得一切都是运营的剧本。",
+          M: "半信半疑，保持观望。",
+          H: "相信V和运营都是真心的，V圈还是有真情的。",
+        },
+        A2: {
+          L: "规则是什么？能吃吗？直播间里想说什么说什么。",
+          M: "基本规矩会守，但不会太教条。",
+          H: "饭圈铁律刻在DNA里，违规弹幕看一条举报一条。",
+        },
+        A3: {
+          L: "V就是个消遣，关了直播间该干嘛干嘛。",
+          M: "V是生活的一部分，但还不至于是全部。",
+          H: "V是你活着的意义之一，没有V的世界不值得留恋。",
+        },
+        Ac1: {
+          L: "纯消费型选手，动手不如动眼。",
+          M: "偶尔转发或做点简单安利，但不会大动干戈。",
+          H: "切片/烤肉/同人/表情包产出狂魔，用爱发电永不停歇。",
+        },
+        Ac2: {
+          L: "追V是我的秘密，打死不说。",
+          M: "熟人面前偶尔提一嘴，不会强推。",
+          H: "全世界都应该知道我推，传教力度堪比宗教改革。",
+        },
+        Ac3: {
+          L: "看到黑子绕道走，不值得浪费时间。",
+          M: "有时不爽但忍了，除非太过分。",
+          H: "黑子出没武装护卫立即启动，键盘就是你的武器。",
+        },
+        So1: {
+          L: "独自追V，不需要同好也很快乐。",
+          M: "有几个一起聊V的朋友，偶尔交流。",
+          H: "粉丝群、超话、Discord全都活跃，社交主力军。",
+        },
+        So2: {
+          L: "V圈身份和现实身份已完全融合，谁都知道你追V。",
+          M: "偶尔串台但基本分得开。",
+          H: "V圈是V圈，现实是现实，分得比三八线还清楚。",
+        },
+        So3: {
+          L: "潜水专业户，从不发一条弹幕。",
+          M: "看心情发弹幕，不多不少。",
+          H: "弹幕狂魔，存在感拉满，恨不得把直播间刷成自己的聊天室。",
+        },
+      };
+      const dimensionOrder = [
+        "O1",
+        "O2",
+        "O3",
+        "C1",
+        "C2",
+        "C3",
+        "A1",
+        "A2",
+        "A3",
+        "Ac1",
+        "Ac2",
+        "Ac3",
+        "So1",
+        "So2",
+        "So3",
+      ];
+
+      const YANDERE_TRIGGER_QUESTION_ID = "yandere_gate_q2";
+
+      const app = {
+        shuffledQuestions: [],
+        answers: {},
+        previewMode: false,
+      };
+
+      const screens = {
+        intro: document.getElementById("intro"),
+        test: document.getElementById("test"),
+        result: document.getElementById("result"),
+      };
+
+      const questionList = document.getElementById("questionList");
+      const progressBar = document.getElementById("progressBar");
+      const progressText = document.getElementById("progressText");
+      const submitBtn = document.getElementById("submitBtn");
+      const testHint = document.getElementById("testHint");
+
+      function showScreen(name) {
+        Object.entries(screens).forEach(([key, el]) => {
+          el.classList.toggle("active", key === name);
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function shuffle(array) {
+        const arr = [...array];
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      }
+
+      function getVisibleQuestions() {
+        const visible = [...app.shuffledQuestions];
+        const gateIndex = visible.findIndex((q) => q.id === "yandere_gate_q1");
+        if (gateIndex !== -1 && app.answers["yandere_gate_q1"] === 3) {
+          visible.splice(gateIndex + 1, 0, specialQuestions[1]);
+        }
+        return visible;
+      }
+
+      function getQuestionMetaLabel(q) {
+        if (q.special) return "补充题";
+        return app.previewMode ? dimensionMeta[q.dim].name : "维度已隐藏";
+      }
+
+      function renderQuestions() {
+        const visibleQuestions = getVisibleQuestions();
+        questionList.innerHTML = "";
+        visibleQuestions.forEach((q, index) => {
+          const card = document.createElement("article");
+          card.className = "question";
+          card.innerHTML = `
+          <div class="question-meta">
+            <div class="badge">第 ${index + 1} 题</div>
+            <div>${getQuestionMetaLabel(q)}</div>
+          </div>
+          <div class="question-title">${q.text}</div>
+          <div class="options">
+            ${q.options
+              .map((opt, i) => {
+                const code = ["A", "B", "C", "D"][i] || String(i + 1);
+                const checked =
+                  app.answers[q.id] === opt.value ? "checked" : "";
+                return `
+                <label class="option">
+                  <input type="radio" name="${q.id}" value="${opt.value}" ${checked} />
+                  <div class="option-code">${code}</div>
+                  <div>${opt.label}</div>
+                </label>
+              `;
+              })
+              .join("")}
+          </div>
+        `;
+          questionList.appendChild(card);
+        });
+
+        questionList
+          .querySelectorAll('input[type="radio"]')
+          .forEach((input) => {
+            input.addEventListener("change", (e) => {
+              const { name, value } = e.target;
+              app.answers[name] = Number(value);
+
+              if (name === "yandere_gate_q1") {
+                if (Number(value) !== 3) {
+                  delete app.answers["yandere_gate_q2"];
+                }
+                renderQuestions();
+                return;
+              }
+
+              updateProgress();
+            });
+          });
+
+        updateProgress();
+      }
+
+      function updateProgress() {
+        const visibleQuestions = getVisibleQuestions();
+        const total = visibleQuestions.length;
+        const done = visibleQuestions.filter(
+          (q) => app.answers[q.id] !== undefined,
+        ).length;
+        const percent = total ? (done / total) * 100 : 0;
+        progressBar.style.width = `${percent}%`;
+        progressText.textContent = `${done} / ${total}`;
+        const complete = done === total && total > 0;
+        submitBtn.disabled = !complete;
+        testHint.textContent = complete
+          ? "都做完了。现在可以把你的管人痴灵魂交给结果页审判。"
+          : "全选完才会放行。主播还在直播呢，快点做完。";
+      }
+
+      function sumToLevel(score) {
+        if (score <= 3) return "L";
+        if (score === 4) return "M";
+        return "H";
+      }
+
+      function levelNum(level) {
+        return { L: 1, M: 2, H: 3 }[level];
+      }
+
+      function parsePattern(pattern) {
+        return pattern.replace(/-/g, "").split("");
+      }
+
+      function getYandereTriggered() {
+        return app.answers[YANDERE_TRIGGER_QUESTION_ID] === 2;
+      }
+
+      function computeResult() {
+        const rawScores = {};
+        const levels = {};
+        Object.keys(dimensionMeta).forEach((dim) => {
+          rawScores[dim] = 0;
+        });
+
+        questions.forEach((q) => {
+          rawScores[q.dim] += Number(app.answers[q.id] || 0);
+        });
+
+        Object.entries(rawScores).forEach(([dim, score]) => {
+          levels[dim] = sumToLevel(score);
+        });
+
+        const userVector = dimensionOrder.map((dim) => levelNum(levels[dim]));
+        const ranked = NORMAL_TYPES.map((type) => {
+          const vector = parsePattern(type.pattern).map(levelNum);
+          let distance = 0;
+          let exact = 0;
+          for (let i = 0; i < vector.length; i++) {
+            const diff = Math.abs(userVector[i] - vector[i]);
+            distance += diff;
+            if (diff === 0) exact += 1;
+          }
+          const similarity = Math.max(0, Math.round((1 - distance / 30) * 100));
+          return {
+            ...type,
+            ...TYPE_LIBRARY[type.code],
+            distance,
+            exact,
+            similarity,
+          };
+        }).sort((a, b) => {
+          if (a.distance !== b.distance) return a.distance - b.distance;
+          if (b.exact !== a.exact) return b.exact - a.exact;
+          return b.similarity - a.similarity;
+        });
+
+        const bestNormal = ranked[0];
+        const yandereTriggered = getYandereTriggered();
+
+        let finalType;
+        let modeKicker = "你的管人痴类型";
+        let badge = `匹配度 ${bestNormal.similarity}% · 精准命中 ${bestNormal.exact}/15 维`;
+        let sub = "维度命中度较高，当前结果可视为你的第一管人痴画像。";
+        let special = false;
+        let secondaryType = null;
+
+        if (yandereTriggered) {
+          finalType = TYPE_LIBRARY.YANDERE;
+          secondaryType = bestNormal;
+          modeKicker = "隐藏人格已激活";
+          badge = "匹配度 100% · 同担拒否因子已接管";
+          sub = "极端同担拒否倾向过强，系统已直接跳过常规人格审判。";
+          special = true;
+        } else if (bestNormal.similarity < 60) {
+          finalType = TYPE_LIBRARY.HHHH;
+          modeKicker = "系统强制兜底";
+          badge = `标准人格库最高匹配仅 ${bestNormal.similarity}%`;
+          sub =
+            "标准管人痴人格库对你的追V方式集体罢工了，于是系统把你强制分配给了 HHHH。";
+          special = true;
+        } else {
+          finalType = bestNormal;
+        }
+
+        return {
+          rawScores,
+          levels,
+          ranked,
+          bestNormal,
+          finalType,
+          modeKicker,
+          badge,
+          sub,
+          special,
+          secondaryType,
+        };
+      }
+
+      function renderDimList(result) {
+        const dimList = document.getElementById("dimList");
+        dimList.innerHTML = dimensionOrder
+          .map((dim) => {
+            const level = result.levels[dim];
+            const explanation = DIM_EXPLANATIONS[dim][level];
+            return `
+          <div class="dim-item">
+            <div class="dim-item-top">
+              <div class="dim-item-name">${dimensionMeta[dim].name}</div>
+              <div class="dim-item-score">${level} / ${result.rawScores[dim]}分</div>
+            </div>
+            <p>${explanation}</p>
+          </div>
+        `;
+          })
+          .join("");
+      }
+
+      function renderResult() {
+        const result = computeResult();
+        const type = result.finalType;
+
+        document.getElementById("resultModeKicker").textContent =
+          result.modeKicker;
+        document.getElementById("resultTypeName").textContent =
+          `${type.code}（${type.cn}）`;
+        document.getElementById("matchBadge").textContent = result.badge;
+        document.getElementById("resultTypeSub").textContent = result.sub;
+        document.getElementById("resultDesc").textContent = type.desc;
+        document.getElementById("posterCaption").textContent = type.intro;
+        document.getElementById("funNote").textContent = result.special
+          ? "本测试仅供娱乐。隐藏人格和傻福兜底都属于故意埋的彩蛋，请勿把它当成入坑指南、退款依据或同担拉黑清单。"
+          : "本测试仅供娱乐，别拿它当入坑指南、脱坑依据、SC预算参考或退款理由。你可以笑，但别太当真。";
+
+        const posterBox = document.getElementById("posterBox");
+        const posterImage = document.getElementById("posterImage");
+        const imageSrc = TYPE_IMAGES[type.code];
+        if (imageSrc) {
+          posterImage.src = imageSrc;
+          posterImage.alt = `${type.code}（${type.cn}）`;
+          posterBox.classList.remove("no-image");
+        } else {
+          posterImage.removeAttribute("src");
+          posterImage.alt = "";
+          posterBox.classList.add("no-image");
+        }
+
+        renderDimList(result);
+        showScreen("result");
+      }
+
+      function startTest(preview = false) {
+        app.previewMode = preview;
+        app.answers = {};
+        const shuffledRegular = shuffle(questions);
+        const insertIndex =
+          Math.floor(Math.random() * shuffledRegular.length) + 1;
+        app.shuffledQuestions = [
+          ...shuffledRegular.slice(0, insertIndex),
+          specialQuestions[0],
+          ...shuffledRegular.slice(insertIndex),
+        ];
+        renderQuestions();
+        showScreen("test");
+      }
+
+      document
+        .getElementById("startBtn")
+        .addEventListener("click", () => startTest(false));
+      document
+        .getElementById("backIntroBtn")
+        .addEventListener("click", () => showScreen("intro"));
+      document
+        .getElementById("submitBtn")
+        .addEventListener("click", renderResult);
+      document
+        .getElementById("restartBtn")
+        .addEventListener("click", () => startTest(false));
+      document
+        .getElementById("toTopBtn")
+        .addEventListener("click", () => showScreen("intro"));
+    </script>
+
+    <!-- Cloudflare Pages Analytics -->
+    <script
+      defer
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "d44d4fe6b56c4b46892c3f789d8ac0c5"}'
+    ></script>
+    <!-- Cloudflare Pages Analytics -->
+  </body>
+</html>
